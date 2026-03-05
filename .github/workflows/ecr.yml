@@ -39,6 +39,7 @@ jobs:
           docker push \
           ${{ steps.login-ecr.outputs.registry }}/node-docker-ecr:latest
 
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -53,16 +54,15 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
 
           script: |
-
             aws ecr get-login-password --region ap-south-1 | \
             docker login --username AWS --password-stdin \
-            ${{ secrets.ACCOUNT_ID }}.dkr.ecr.ap-south-1.amazonaws.com
+            ${{ secrets.ECR_REGISTRY }}
 
-            docker pull ${{ secrets.ACCOUNT_ID }}.dkr.ecr.ap-south-1.amazonaws.com/node-docker-ecr:latest
+            docker pull ${{ secrets.ECR_REGISTRY }}/node-docker-ecr:latest
 
             docker stop node-app || true
             docker rm node-app || true
 
             docker run -d -p 3000:3000 \
             --name node-app \
-            ${{ secrets.ACCOUNT_ID }}.dkr.ecr.ap-south-1.amazonaws.com/node-docker-ecr:latest
+            ${{ secrets.ECR_REGISTRY }}/node-docker-ecr:latest
