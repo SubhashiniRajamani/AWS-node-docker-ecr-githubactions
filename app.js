@@ -2,7 +2,7 @@ const express = require("express");
 const app = express();
 
 app.get("/", (req,res)=>{
- res.send("Node Docker ECR App 🚀");
+ res.send("Node Docker ECR App 👾");
 });
 
 app.listen(3000,()=>{
